@@ -27,9 +27,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Web
-        run: npm run build
-
       - name: Add Android platform if missing & Sync
         run: |
           if [ ! -d "android" ]; then
