@@ -1,5 +1,3 @@
-name: Build Quran Android APK
-
 on:
   push:
     branches: [ "main" ]
