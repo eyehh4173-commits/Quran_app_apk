@@ -1,3 +1,5 @@
+name: Build Quran Android APK
+
 on:
   push:
     branches: [ "main" ]
@@ -12,20 +14,29 @@ jobs:
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
-        
+        with:
+          node-version: 'lts/*'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
 
       - name: Install dependencies
         run: npm install
 
-      - name: Sync Capacitor
-        run: npx cap sync
-
       - name: Build Web
         run: npm run build
 
+      - name: Sync Capacitor
+        run: npx cap sync
+
       - name: Build Android APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
